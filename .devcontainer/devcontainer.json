@@ -1,0 +1,34 @@
+import flet as ft
+
+def main(page: ft.Page):
+    page.title = "The Family Mesh"
+    page.theme_mode = ft.ThemeMode.DARK
+    page.vertical_alignment = ft.MainAxisAlignment.CENTER
+
+    title = ft.Text("FAMILY MESH", size=30, weight="bold", color="blue")
+    subtitle = ft.Text("Bridging San Diego to Oklahoma", italic=True)
+    results_box = ft.Column(scroll=ft.ScrollMode.AUTO, height=200)
+
+    def run_sync(e):
+        results_box.controls.append(ft.Text("✅ Syncing with Persephone...", color="green"))
+        results_box.controls.append(ft.Text("🎨 Overlap: Impressionist Art", size=16))
+        page.update()
+
+    sync_btn = ft.ElevatedButton("Run Identity Sync", on_click=run_sync)
+
+    page.add(
+        ft.Center(
+            ft.Column([
+                title,
+                subtitle,
+                ft.Divider(),
+                sync_btn,
+                results_box
+            ], horizontal_alignment=ft.CrossAxisAlignment.CENTER)
+        )
+    )
+
+if __name__ == "__main__":
+    # We use web mode for Termux testing
+    ft.app(target=main, view=ft.AppView.WEB_BROWSER)
+~ $
